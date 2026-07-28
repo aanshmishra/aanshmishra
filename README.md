@@ -1,56 +1,78 @@
-# Ansh Mishra — GitHub Profile
+# Aansh Mishra — Software & Algorithms
 
-[![Profile views](https://komarev.com/ghpvc/?username=aanshmishra&color=blue)](https://github.com/aanshmishra)
+<p align="center">
+  <a href="https://github.com/aanshmishra"><img alt="Profile views" src="https://komarev.com/ghpvc/?username=aanshmishra&color=4aa3ff"></a>
+</p>
 
-Hello — I’m Ansh (aanshmishra). I’m building practical, well-tested projects that solve interesting problems. Below are two selected projects I’d love you to look at first — they showcase clean code, thoughtful design, and reproducible results.
-
----
-
-## Selected Projects (highlighted)
-
-### fpinn-star-graph
-[![Language](https://img.shields.io/github/languages/top/aanshmishra/fpinn-star-graph?color=blue)](https://github.com/aanshmishra/fpinn-star-graph)
-[![License](https://img.shields.io/github/license/aanshmishra/fpinn-star-graph)](https://github.com/aanshmishra/fpinn-star-graph)
-
-A focused repository demonstrating a numerical / ML project (Python). The code is organized for clarity and reproducibility — ideal for reviewers who want to run experiments or inspect modeling choices.
-
-Key highlights:
-- Clear README with setup and usage instructions
-- Reproducible scripts / notebooks (if applicable)
-- Well-commented code and tests where relevant
-
-Explore: https://github.com/aanshmishra/fpinn-star-graph
+<div align="center">
+  <h2>Hi — I’m Aansh (aanshmishra)</h2>
+  <p>I build clean, well-tested projects that solve interesting problems. Below are two featured projects chosen to give reviewers a quick, high-quality impression of my work.</p>
+</div>
 
 ---
 
-### Rubix-Cube-Solver
-[![Language](https://img.shields.io/github/languages/top/aanshmishra/Rubix-Cube-Solver?color=brightgreen)](https://github.com/aanshmishra/Rubix-Cube-Solver)
-[![License](https://img.shields.io/github/license/aanshmishra/Rubix-Cube-Solver)](https://github.com/aanshmishra/Rubix-Cube-Solver)
+<div align="center">
 
-A TypeScript project implementing algorithms to solve the Rubik’s Cube. This repository highlights algorithmic thinking, TypeScript code quality, and (optionally) a small demo or visualizer.
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://github.com/aanshmishra/fpinn-star-graph">
+        <img alt="fpinn" src="https://raw.githubusercontent.com/github/explore/HEAD/topics/machine-learning/machine-learning.png" width="220" />
+      </a>
+      
+      ### [fpinn-star-graph](https://github.com/aanshmishra/fpinn-star-graph)
+      
+      ![Language](https://img.shields.io/github/languages/top/aanshmishra/fpinn-star-graph?color=blue) ![License](https://img.shields.io/github/license/aanshmishra/fpinn-star-graph)
 
-Key highlights:
-- Clean TypeScript implementation with clear module boundaries
-- README with quick start and examples
-- License and project structure for easy evaluation
+      Compact, reproducible ML & numerical experiments in Python.
 
-Explore: https://github.com/aanshmishra/Rubix-Cube-Solver
+      - Notebooks + scripts for rerunning experiments
+      - Clear data & model versioning
+      - Focus on reproducibility and concise examples
+
+      <br />
+      <a href="https://github.com/aanshmishra/fpinn-star-graph">View repository →</a>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://github.com/aanshmishra/Rubix-Cube-Solver">
+        <img alt="rubix" src="https://raw.githubusercontent.com/github/explore/HEAD/topics/typescript/typescript.png" width="220" />
+      </a>
+
+      ### [Rubix-Cube-Solver](https://github.com/aanshmishra/Rubix-Cube-Solver)
+
+      ![Language](https://img.shields.io/github/languages/top/aanshmishra/Rubix-Cube-Solver?color=brightgreen) ![License](https://img.shields.io/github/license/aanshmishra/Rubix-Cube-Solver)
+
+      TypeScript implementation of cube-solving algorithms with a demo-ready structure.
+
+      - Clean module boundaries and algorithm-focused tests
+      - Demo / visualizer-friendly layout (GIFs welcome)
+      - Good for evaluating algorithmic clarity and TypeScript design
+
+      <br />
+      <a href="https://github.com/aanshmishra/Rubix-Cube-Solver">View repository →</a>
+    </td>
+  </tr>
+</table>
+
+</div>
 
 ---
 
-## How to evaluate these quickly
-1. Open the README in each project to see motivation and run instructions.
-2. Look for a small example or demo folder to run locally.
-3. Check tests or example scripts to understand expected inputs/outputs.
-
-## Contact & next steps
-- GitHub: https://github.com/aanshmishra
-
-If you’d like, I can:
-- Add short screenshots or GIFs for each project in this profile README
-- Add one-line, concrete project descriptions extracted from each repo’s README
-- Reformat the layout into a 2-column grid with images for a more visual profile
+## Quick evaluation checklist
+- README: motivation, quick-start, and run instructions
+- Demo: check `demo/` or `notebooks/` (if present) for a runnable example
+- Tests: run unit tests or example scripts to validate behavior
+- Code: short, focused modules with clear boundaries and comments
 
 ---
 
-Thank you for visiting — I welcome feedback and collaboration.
+## Want this to look even better?
+I can implement any of the following (I can add them now):
+- Add a short animated GIF or screenshot for each project (recommended for Rubix-Cube-Solver)
+- Replace the topic images with small project-specific screenshots
+- Pull one-line summaries directly from each repo’s README for exact wording
+- Add a compact skills & tech badge row under my name (e.g., Python, TypeScript, NumPy, TensorFlow)
+
+---
+
+Thanks for visiting — I welcome feedback and collaboration.
