@@ -145,11 +145,13 @@ def typed(x, y, s, delay, fill=GREEN, speed=0.045, bg=BG):
 
 
 def shown(inner, delay):
-    return f'<g class="pop" style="animation-delay:{delay:.2f}s">{inner}</g>'
+    # One animation that runs from load and flips at the end: Chrome skips
+    # very short delayed animations inside <img>, so lines never appeared.
+    return f'<g class="pop" style="animation-duration:{delay + 0.05:.2f}s">{inner}</g>'
 
 
 def cursor(x, y, delay=0.0):
-    return (f'<g class="pop" style="animation-delay:{delay:.2f}s">'
+    return (f'<g class="pop" style="animation-duration:{delay + 0.05:.2f}s">'
             f'<rect x="{x}" y="{y - FS + 2}" width="{CW:.1f}" height="{FS + 2}" '
             f'fill="{GREEN}" class="blink"/></g>')
 
@@ -161,8 +163,8 @@ text {{ font-family: {FONT}; font-size: {FS}px; }}
 .cover {{ transform-box: fill-box; transform-origin: 100% 50%;
   animation-name: wipe; animation-fill-mode: both; }}
 @keyframes wipe {{ from {{ transform: scaleX(1); }} to {{ transform: scaleX(0); }} }}
-.pop {{ animation: pop .01s steps(1) both; }}
-@keyframes pop {{ from {{ opacity: 0; }} to {{ opacity: 1; }} }}
+.pop {{ animation-name: pop; animation-timing-function: linear; animation-fill-mode: both; }}
+@keyframes pop {{ 0%, 99.5% {{ opacity: 0; }} 100% {{ opacity: 1; }} }}
 .blink {{ animation: blink 1s steps(1) infinite; }}
 @keyframes blink {{ 50% {{ opacity: 0; }} }}
 .grow {{ transform-box: fill-box; transform-origin: 0 50%;
@@ -257,8 +259,8 @@ text {{ font-family: {FONT}; font-size: {FS}px; }}
 @keyframes jit {{ 0%,88%,100% {{ transform: translate(0,0); }} 91% {{ transform: translate(3px,0); }} 94% {{ transform: translate(-2px,0); }} }}
 .cover {{ transform-box: fill-box; transform-origin: 100% 50%; animation-name: wipe; animation-fill-mode: both; }}
 @keyframes wipe {{ from {{ transform: scaleX(1); }} to {{ transform: scaleX(0); }} }}
-.pop {{ animation: pop .01s steps(1) both; }}
-@keyframes pop {{ from {{ opacity: 0; }} to {{ opacity: 1; }} }}
+.pop {{ animation-name: pop; animation-timing-function: linear; animation-fill-mode: both; }}
+@keyframes pop {{ 0%, 99.5% {{ opacity: 0; }} 100% {{ opacity: 1; }} }}
 .blink {{ animation: blink 1s steps(1) infinite; }}
 @keyframes blink {{ 50% {{ opacity: 0; }} }}
 .scan {{ animation: scan 5s linear infinite; }}
