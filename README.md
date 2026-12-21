@@ -17,8 +17,18 @@ aansh@github:~$ neofetch
 
 <!--LIVE:START-->
 ```console
-aansh@github:~$ ./sync.sh
-waiting for first run...
+aansh@github:~$ ls -t projects/ | head -5
+
+2026-12-21  aanshmishra/Medicine-Tracker-App
+2026-12-21  aanshmishra/Rubix-Cube-Solver
+2026-12-19  medtrackerapp/medtrackerapp.github.io
+2026-07-28  aanshmishra/fpinn-star-graph
+
+aansh@github:~$ ./languages.sh
+
+TypeScript   [#######             ]  33%
+JavaScript   [#######             ]  33%
+Python       [#######             ]  33%
 ```
 <!--LIVE:END-->
 
