@@ -2,8 +2,8 @@ name: Update profile
 
 on:
   schedule:
-    - cron: "17 */6 * * *"   # every 6 hours
-  workflow_dispatch:          # lets you run it by hand
+    - cron: "17 3 * * *"   # once a day, 08:47 IST
+  workflow_dispatch:        # lets you run it by hand
   push:
     branches: [main]
 
@@ -16,53 +16,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Refresh live section
+      - name: Build terminal SVGs
         env:
-          TOKEN: ${{ github.token }}
-        run: |
-          python3 <<'PY'
-          import json, os, re, urllib.request
-          from collections import Counter
-
-          def get(path):
-              req = urllib.request.Request(
-                  "https://api.github.com" + path,
-                  headers={"Authorization": "Bearer " + os.environ["TOKEN"],
-                           "Accept": "application/vnd.github+json"})
-              with urllib.request.urlopen(req) as r:
-                  return json.load(r)
-
-          repos = (get("/users/aanshmishra/repos?type=owner&sort=pushed&per_page=100")
-                   + get("/orgs/medtrackerapp/repos?type=public&sort=pushed&per_page=100"))
-          repos = [r for r in repos
-                   if not r["fork"] and not r["private"] and r["name"] != "aanshmishra"]
-          repos.sort(key=lambda r: r["pushed_at"] or "", reverse=True)
-
-          langs = Counter(r["language"] for r in repos if r["language"])
-          total = sum(langs.values())
-
-          out = ["```console", "aansh@github:~$ ls -t projects/ | head -5", ""]
-          for r in repos[:5]:
-              out.append(f"{(r['pushed_at'] or '')[:10]}  {r['full_name']}")
-          out += ["", "aansh@github:~$ ./languages.sh", ""]
-          for name, n in langs.most_common(5):
-              pct = round(100 * n / total)
-              bar = "#" * round(pct / 5)
-              out.append(f"{name:<12} [{bar:<20}] {pct:>3}%")
-          out.append("```")
-          block = "<!--LIVE:START-->\n" + "\n".join(out) + "\n<!--LIVE:END-->"
-
-          text = open("README.md", encoding="utf-8").read()
-          new = re.sub(r"<!--LIVE:START-->.*?<!--LIVE:END-->",
-                       lambda m: block, text, flags=re.S)
-          open("README.md", "w", encoding="utf-8").write(new)
-          PY
-
-      - name: Commit if changed
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git diff --quiet || (git commit -am "Update live section" && git push)
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/build.py dist
 
       - name: Draw snake
         uses: Platane/snk/svg-only@v3
@@ -70,7 +27,7 @@ jobs:
           github_user_name: aanshmishra
           outputs: dist/snake.svg?color_snake=#00ff41&color_dots=#161b22,#0e4429,#006d32,#26a641,#39d353
 
-      - name: Publish snake
+      - name: Publish to output branch
         uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
